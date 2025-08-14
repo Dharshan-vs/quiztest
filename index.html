@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Topic Quest Quiz - Interactive Learning Platform</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="description" content="Interactive Quiz Platform - Test your knowledge across multiple subjects with 100 questions per topic">
+    <meta name="keywords" content="AI, topic discovery, trending topics, content generation, artificial intelligence">
+    <meta name="author" content="Topic Quest AI">
+    <meta property="og:title" content="Topic Quest AI - AI-Powered Topic Discovery">
+    <meta property="og:description" content="Discover trending topics with artificial intelligence">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://topic-quest-ai.lovable.app">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Topic Quest AI">
+    <meta name="twitter:description" content="AI-Powered Topic Discovery Platform">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+            <div class="container">
+                <a class="navbar-brand" href="#">
+                    <span class="brand-icon">
+                        <svg class="brain-icon" width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                            <circle class="brain-waves" cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </span>
+                    Quiz Master Pro
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#home">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#features">Features</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#about">About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#contact">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section id="home" class="hero-section">
+            <!-- Animated Background Video -->
+            <video class="hero-video-bg" autoplay muted loop playsinline preload="metadata">
+                <source src="https://player.vimeo.com/external/434045526.sd.mp4?s=c27eecc69a27dbc4ff2b87d38afc35f1a9e7c02d&profile_id=164&oauth2_token_id=57447761" type="video/mp4">
+                <source src="https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="container">
+                <div class="row align-items-center min-vh-100">
+                    <div class="col-lg-6 hero-content">
+                        <h1 class="display-3 fw-bold text-white mb-4">
+                            <span class="text-warning">All In One</span> Quiz Master
+                        </h1>
+                        <p class="lead text-white-50 mb-4 fs-5">
+                            Master your 12th standard subjects with our comprehensive quiz platform. 
+                            <br>Practice with <strong>100 authentic questions</strong> per subject designed by expert educators.
+                        </p>
+
+                        <div class="d-flex gap-3">
+                            <button class="btn btn-primary btn-lg" @click="startQuest">
+                                <i class="fas fa-gamepad me-2"></i>
+                                Start Quiz
+                            </button>
+                            <button class="btn btn-outline-light btn-lg" @click="scrollToFeatures">
+                                <i class="fas fa-star me-2"></i>
+                                Learn More
+                            </button>
+                        </div>
+                    </div>
+                                         <div class="col-lg-6">
+                         <div class="hero-quiz-icon">
+                             <div class="quiz-icon-container">
+                                 <svg viewBox="0 0 200 200" fill="currentColor" class="hero-quiz-svg">
+                                     <!-- Book Cover -->
+                                     <rect x="30" y="40" width="140" height="120" rx="8" fill="#8b5cf6" class="book-cover"/>
+                                     
+                                     <!-- Book Pages -->
+                                     <rect x="35" y="45" width="130" height="110" rx="6" fill="rgba(255,255,255,0.95)" class="book-pages"/>
+                                     
+                                     <!-- Book Spine -->
+                                     <rect x="30" y="40" width="8" height="120" rx="4" fill="#7c3aed" class="book-spine"/>
+                                     
+                                     <!-- Book Title Lines -->
+                                     <rect x="50" y="70" width="80" height="3" rx="1.5" fill="#6366f1" class="title-line-1"/>
+                                     <rect x="50" y="80" width="60" height="3" rx="1.5" fill="#6366f1" class="title-line-2"/>
+                                     
+                                     <!-- Page Lines -->
+                                     <rect x="45" y="100" width="70" height="1.5" rx="0.75" fill="#e5e7eb" class="page-line-1"/>
+                                     <rect x="45" y="105" width="65" height="1.5" rx="0.75" fill="#e5e7eb" class="page-line-2"/>
+                                     <rect x="45" y="110" width="75" height="1.5" rx="0.75" fill="#e5e7eb" class="page-line-3"/>
+                                     <rect x="45" y="115" width="60" height="1.5" rx="0.75" fill="#e5e7eb" class="page-line-4"/>
+                                     
+                                     <!-- Bookmark -->
+                                     <rect x="140" y="50" width="4" height="25" fill="#f59e0b" class="bookmark"/>
+                                     <polygon points="140,50 144,50 142,45" fill="#d97706" class="bookmark-tip"/>
+                                     
+                                     <!-- Sparkles -->
+                                     <circle cx="35" cy="50" r="3" fill="#fbbf24" class="sparkle-1"/>
+                                     <circle cx="165" cy="60" r="2.5" fill="#fbbf24" class="sparkle-2"/>
+                                     <circle cx="30" y="160" r="2" fill="#fbbf24" class="sparkle-3"/>
+                                     <circle cx="170" cy="150" r="2.5" fill="#fbbf24" class="sparkle-4"/>
+                                 </svg>
+                             </div>
+                         </div>
+                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="py-5">
+            <div class="container">
+                <div class="row text-center mb-5">
+                    <div class="col-12">
+                        <h2 class="display-5 fw-bold mb-3">Why Choose Our Quiz Platform?</h2>
+                        <p class="lead text-muted">Designed specifically for 12th standard students with authentic curriculum-based questions</p>
+                    </div>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <h4>📚 Curriculum-Based Questions</h4>
+                            <p>All questions are aligned with 12th standard syllabus and designed by experienced educators to match board exam patterns.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-pen-nib"></i>
+                            </div>
+                            <h4>🎯 100 Questions Per Subject</h4>
+                            <p>Each subject contains 100 authentic questions covering all important topics from your 12th standard curriculum.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h4>📊 Detailed Performance Analysis</h4>
+                            <p>Get instant feedback with detailed explanations, track your progress, and identify areas that need improvement.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quest Interface -->
+        <section id="quest-interface" class="py-5 bg-light" v-if="showQuestInterface">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="quest-card">
+                            <h3 class="text-center mb-4">
+                                <i class="fas fa-compass me-2"></i>
+                                Topic Quest Interface
+                            </h3>
+                            
+                                                         <!-- Subject Selection -->
+                             <div class="mb-4">
+                                 <label for="subjectSelect" class="form-label">Select a Subject:</label>
+                                 <div class="input-group">
+                                     <select 
+                                         class="form-select" 
+                                         id="subjectSelect"
+                                         v-model="selectedSubject"
+                                         @change="onSubjectChange"
+                                     >
+                                         <option value="">Choose a subject...</option>
+                                         <option value="tamil">Tamil</option>
+                                         <option value="english">English</option>
+                                         <option value="maths">Maths</option>
+                                         <option value="chemistry">Chemistry</option>
+                                         <option value="physics">Physics</option>
+                                         <option value="biology">Biology</option>
+                                         <option value="commerce">Commerce</option>
+                                         <option value="world-history">World History</option>
+                                         <option value="indian-history">Indian History</option>
+                                         <option value="general-knowledge">General Knowledge</option>
+                                         <option value="environmental-science">Environmental Science</option>
+                                         <option value="astronomy">Astronomy</option>
+                                         <option value="civics">Civics</option>
+                                         <option value="economics">Economics</option>
+                                         <option value="social-science">Social Science</option>
+                                         <option value="multimedia">Multimedia</option>
+                                         <option value="computer-science">Computer Science</option>
+                                         <option value="programming">Programming Languages (C, C++, Python, Java)</option>
+                                         <option value="politics">Politics (World, Indian)</option>
+                                         <option value="scientists">Scientists</option>
+                                         <option value="indian-leaders">Indian Leaders and Freedom Fighters</option>
+                                         <option value="world-war-1">World War 1</option>
+                                         <option value="world-war-2">World War 2</option>
+                                         <option value="indian-laws">Indian Laws</option>
+                                     </select>
+                                     <button class="btn btn-primary" @click="startQuiz" :disabled="!selectedSubject">
+                                         <i class="fas fa-play me-2"></i>Start Quiz
+                                     </button>
+                                 </div>
+                             </div>
+
+                                                         <!-- Quiz Progress -->
+                             <div v-if="showQuiz" class="mb-4">
+                                 <div class="quiz-progress">
+                                     <div class="d-flex justify-content-between align-items-center mb-3">
+                                         <h5 class="mb-0">{{ selectedSubjectDisplay }} Quiz</h5>
+                                         <span class="badge bg-primary">Question {{ currentQuestionIndex + 1 }} of {{ quizQuestions.length }}</span>
+                                     </div>
+                                     <div class="progress mb-3">
+                                         <div class="progress-bar" :style="{ width: progressPercentage + '%' }"></div>
+                                     </div>
+                                     <div class="d-flex justify-content-between">
+                                         <span class="text-success">Correct: {{ correctAnswers }}</span>
+                                         <span class="text-danger">Wrong: {{ wrongAnswers }}</span>
+                                         <span class="text-primary">Score: {{ scorePercentage }}%</span>
+                                     </div>
+                                 </div>
+                             </div>
+
+                                                         <!-- Quiz Question Section -->
+                             <div v-if="showQuiz && currentQuestion" class="quiz-question">
+                                 <div class="question-card">
+                                     <h4 class="question-text mb-4">{{ currentQuestion.question }}</h4>
+                                     
+                                     <div class="options-container">
+                                         <div 
+                                             v-for="(option, index) in currentQuestion.options" 
+                                             :key="index"
+                                             class="option-item"
+                                             :class="{
+                                                 'selected': selectedAnswer === index,
+                                                 'correct': showResult && index === currentQuestion.correctAnswer,
+                                                 'incorrect': showResult && selectedAnswer === index && index !== currentQuestion.correctAnswer
+                                             }"
+                                             @click="selectAnswer(index)"
+                                         >
+                                             <span class="option-letter">{{ String.fromCharCode(65 + index) }}</span>
+                                             <span class="option-text">{{ option }}</span>
+                                             <i v-if="showResult && index === currentQuestion.correctAnswer" class="fas fa-check text-success"></i>
+                                             <i v-if="showResult && selectedAnswer === index && index !== currentQuestion.correctAnswer" class="fas fa-times text-danger"></i>
+                                         </div>
+                                     </div>
+                                     
+                                     <div v-if="showResult" class="result-feedback mt-4">
+                                         <div :class="isAnswerCorrect ? 'alert alert-success' : 'alert alert-danger'">
+                                             <i :class="isAnswerCorrect ? 'fas fa-check-circle' : 'fas fa-times-circle'" class="me-2"></i>
+                                             <strong>{{ isAnswerCorrect ? 'Correct!' : 'Incorrect!' }}</strong>
+                                             <p class="mb-0 mt-2">{{ currentQuestion.explanation }}</p>
+                                         </div>
+                                     </div>
+                                     
+                                     <div class="quiz-actions mt-4">
+                                         <button 
+                                             v-if="!showResult" 
+                                             class="btn btn-primary" 
+                                             @click="submitAnswer"
+                                             :disabled="selectedAnswer === null"
+                                         >
+                                             Submit Answer
+                                         </button>
+                                         <button 
+                                             v-else 
+                                             class="btn btn-success" 
+                                             @click="nextQuestion"
+                                         >
+                                             {{ isLastQuestion ? 'Finish Quiz' : 'Next Question' }}
+                                         </button>
+                                         <button 
+                                             v-if="showResult && !isLastQuestion" 
+                                             class="btn btn-outline-secondary ms-2" 
+                                             @click="skipQuestion"
+                                         >
+                                             Skip
+                                         </button>
+                                     </div>
+                                 </div>
+                             </div>
+                             
+                             <!-- Quiz Results -->
+                             <div v-if="showQuizResults" class="quiz-results">
+                                 <div class="results-card text-center">
+                                     <h3 class="mb-4">Quiz Completed!</h3>
+                                     <div class="score-display mb-4">
+                                         <div class="score-circle">
+                                             <span class="score-number">{{ scorePercentage }}%</span>
+                                             <span class="score-label">Score</span>
+                                         </div>
+                                     </div>
+                                     <div class="stats-grid mb-4">
+                                         <div class="stat-item">
+                                             <h4 class="text-success">{{ correctAnswers }}</h4>
+                                             <p>Correct</p>
+                                         </div>
+                                         <div class="stat-item">
+                                             <h4 class="text-danger">{{ wrongAnswers }}</h4>
+                                             <p>Wrong</p>
+                                         </div>
+                                         <div class="stat-item">
+                                             <h4 class="text-primary">{{ quizQuestions.length }}</h4>
+                                             <p>Total</p>
+                                         </div>
+                                     </div>
+                                     <div class="result-actions">
+                                         <button class="btn btn-primary me-2" @click="restartQuiz">
+                                             <i class="fas fa-redo me-2"></i>Try Again
+                                         </button>
+                                         <button class="btn btn-outline-primary" @click="selectNewSubject">
+                                             <i class="fas fa-list me-2"></i>New Subject
+                                         </button>
+                                     </div>
+                                 </div>
+                             </div>
+
+                                                         <!-- Loading State -->
+                             <div v-if="isLoading" class="text-center py-4">
+                                 <div class="spinner-border text-primary" role="status">
+                                     <span class="visually-hidden">Loading...</span>
+                                 </div>
+                                 <p class="mt-2">Loading quiz questions...</p>
+                             </div>
+
+                             <!-- Welcome Message -->
+                             <div v-if="!showQuiz && !isLoading && !showQuizResults" class="text-center py-4">
+                                 <i class="fas fa-graduation-cap fa-3x text-primary mb-3"></i>
+                                 <h5>Welcome to Topic Quest Quiz!</h5>
+                                 <p class="text-muted">Select a subject from the dropdown above to start your quiz journey</p>
+                             </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-5">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <h2 class="display-5 fw-bold mb-4">About Topic Quest AI</h2>
+                        <p class="lead mb-4">
+                            We're revolutionizing how people discover and engage with trending topics using cutting-edge artificial intelligence.
+                        </p>
+                        <p class="mb-4">
+                            Our platform combines advanced machine learning algorithms with real-time data analysis to provide you with the most relevant and engaging topics in your field of interest.
+                        </p>
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="stat-item">
+                                    <h3 class="fw-bold text-primary">10M+</h3>
+                                    <p class="text-muted">Topics Analyzed</p>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="stat-item">
+                                    <h3 class="fw-bold text-primary">50K+</h3>
+                                    <p class="text-muted">Active Users</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="about-image">
+                            <div class="image-placeholder">
+                                <i class="fas fa-robot fa-5x text-primary"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-5 bg-light">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8 text-center">
+                        <h2 class="display-5 fw-bold mb-4">Get In Touch</h2>
+                        <p class="lead mb-5">Have questions? We'd love to hear from you.</p>
+                        
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <div class="contact-item">
+                                    <i class="fas fa-envelope fa-2x text-primary mb-3"></i>
+                                    <h5>Email</h5>
+                                    <p>hello@topicquest.ai</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="contact-item">
+                                    <i class="fas fa-phone fa-2x text-primary mb-3"></i>
+                                    <h5>Phone</h5>
+                                    <p>9360054373</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="contact-item">
+                                    <i class="fas fa-map-marker-alt fa-2x text-primary mb-3"></i>
+                                    <h5>Location</h5>
+                                    <p>San Francisco, CA</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-dark text-white py-4">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <p class="mb-0">&copy; 2024 Topic Quest AI. All rights reserved.</p>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <div class="social-links">
+                            <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="text-white me-3"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" class="text-white me-3"><i class="fab fa-github"></i></a>
+                            <a href="#" class="text-white"><i class="fab fa-facebook"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Topic Detail Modal -->
+        <div class="modal fade" id="topicModal" tabindex="-1" v-if="selectedTopicDetail">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">{{ selectedTopicDetail.title }}</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="topic-detail-content">
+                            <p class="lead">{{ selectedTopicDetail.description }}</p>
+                            
+                            <div class="row mb-4">
+                                <div class="col-md-4">
+                                    <div class="detail-stat">
+                                        <h6>Trending Score</h6>
+                                        <span class="badge bg-danger fs-6">{{ selectedTopicDetail.trendingScore }}</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="detail-stat">
+                                        <h6>Category</h6>
+                                        <span class="badge bg-primary">{{ selectedTopicDetail.category }}</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="detail-stat">
+                                        <h6>Views</h6>
+                                        <span class="text-muted">{{ selectedTopicDetail.views.toLocaleString() }}</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h6>Related Topics:</h6>
+                            <div class="related-topics">
+                                <span 
+                                    v-for="related in selectedTopicDetail.relatedTopics" 
+                                    :key="related"
+                                    class="badge bg-light text-dark me-2 mb-2"
+                                >
+                                    {{ related }}
+                                </span>
+                            </div>
+
+                            <h6 class="mt-4">Content Ideas:</h6>
+                            <ul class="content-ideas">
+                                <li v-for="idea in selectedTopicDetail.contentIdeas" :key="idea">
+                                    {{ idea }}
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary" @click="generateContent">
+                            <i class="fas fa-magic me-2"></i>
+                            Generate Content
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="quiz-data.js"></script>
+    <script src="comprehensive-questions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
